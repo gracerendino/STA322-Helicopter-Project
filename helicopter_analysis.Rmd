@@ -53,7 +53,7 @@ We constructed eight paper helicopters, each representing a different combinatio
 | 7          |               8.5 |            12.0 |            3.2 | No         |
 | 8          |               8.5 |            12.0 |            5.0 | No         |
 
-## 2.4. Justification of Experimental Design 
+## 2.4. Justification of Experimental Design
 
 We selected a fractional factorial design to balance statistical accuracy with the time and resources required to conduct the experiment. Performing four trials per condition allows us to estimate flight-to-flight variability.
 
@@ -92,6 +92,92 @@ dim(helicopter)
 ```
 
 # 4. Exploratory Data Analysis
+
+## 4.1. Summary Statistics
+
+We begin by examining the distribution of flight times across all eight experimental conditions. We calculate the mean, standard deviation, minimum, and maximum flight times for each helicopter to identify preliminary differences in performance.
+
+```{r}
+library(dplyr)
+
+summary_stats <- helicopter %>%
+  group_by(Helicopter) %>%
+  summarise(
+    Mean = mean(Time..sec.),
+    SD = sd(Time..sec.),
+    Min = min(Time..sec.),
+    Max = max(Time..sec.)
+  )
+
+knitr::kable(summary_stats, digits = 3)
+```
+
+Helicopter 8 had the highest mean flight time of 1.815 seconds, followed by Helicopter 2 at 1.743 seconds. Helicopter 4 had the lowest mean flight time of 1.122 seconds. Helicopter 1 had the most consistent performance, with a standard deviation of 0.030 seconds, while Helicopter 5 had the greatest variability, with a standard deviation of 0.194 seconds. These preliminary results suggest that differences in helicopter design influence flight time. Further analysis is needed to determine which individual factors contribute most to these differences.
+
+## 4.2. Flight Times by Helicopter
+
+We use boxplots to compare the distribution of flight times across the eight helicopters. These plots allow us to examine differences in flight time, variability, and potential outliers across experimental conditions.
+
+```{r}
+library(ggplot2)
+
+ggplot(helicopter,
+       aes(x = factor(Helicopter), y = Time..sec.)) +
+  geom_boxplot(fill = "lightblue") +
+  geom_jitter(width = 0.1) +
+  labs(
+    title = "Flight Time by Helicopter",
+    x = "Helicopter",
+    y = "Flight Time (seconds)"
+  ) +
+  theme_minimal()
+```
+
+The boxplots show noticeable differences in flight times across the eight helicopters. Helicopters 8 and 2 generally had the longest flight times, while Helicopters 4 and 5 had the shortest. Helicopter 1 exhibited the least variability, indicating consistent performance across its four trials. Helicopters 3 and 5 showed greater variability, with Helicopter 5 containing a potential outlier at 0.95 seconds. These results suggest that helicopter design influences both flight time and consistency.
+
+## 4.3 Flight Times by Factor 
+
+We examine the distribution of flight times at each level of the four experimental factors: rotor length, leg length, leg width, and paper clip presence. These comparisons provide preliminary insight into which factors may have the greatest influence on flight time.
+
+```{r}
+par(mfrow = c(2, 2))
+
+boxplot(Time..sec. ~ Rotor..cm.,
+        data = helicopter,
+        main = "Rotor Length",
+        xlab = "Rotor Length (cm)",
+        ylab = "Flight Time (sec)",
+        col = "lightblue")
+
+boxplot(Time..sec. ~ Leg..cm.,
+        data = helicopter,
+        main = "Leg Length",
+        xlab = "Leg Length (cm)",
+        ylab = "Flight Time (sec)",
+        col = "lightblue")
+
+boxplot(Time..sec. ~ Width..cm.,
+        data = helicopter,
+        main = "Leg Width",
+        xlab = "Leg Width (cm)",
+        ylab = "Flight Time (sec)",
+        col = "lightblue")
+
+boxplot(Time..sec. ~ Clip,
+        data = helicopter,
+        main = "Paper Clip",
+        xlab = "Paper Clip",
+        ylab = "Flight Time (sec)",
+        col = "lightblue")
+
+par(mfrow = c(1, 1))
+```
+
+The boxplots suggest that the presence of a paper clip has the strongest association with flight time, as helicopters without paper clips generally remained in the air longer. Increasing rotor length from 7.5 cm to 8.5 cm and leg width from 3.2 cm to 5.0 cm appears to slightly increase flight time, while increasing leg length from 7.5 cm to 12.0 cm appears to slightly decrease flight time. However, the distributions overlap considerably for these three factors. Further statistical analysis is needed to determine the magnitude and significance of these effects, particularly given the aliasing in our fractional factorial design.
+
+## 4.4 Preliminary Findings 
+
+Based on the exploratory data analysis, Helicopter 8 appears to be the most effective design, with the highest mean flight time of 1.815 seconds. The absence of a paper clip appears to have the strongest association with longer flight times, while rotor length, leg length, and leg width show smaller differences. These findings provide an initial understanding of helicopter performance, but further regression analysis and 95% confidence intervals are necessary to evaluate the magnitude and uncertainty of these effects.
 
 # 5. Main Effects
 
