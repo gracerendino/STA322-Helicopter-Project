@@ -1,0 +1,106 @@
+---
+title: 'STA 322 Project 2: Paper Helicopter Experiment'
+author: "Grace Rendino, Sunny Yuan"
+date: "2026-12-01"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 1. Introduction
+
+The objective of this experiment is to determine which design characteristics of a paper helicopter have the greatest effect on its flight time. A successful helicopter is defined as one that remains in the air for a longer period of time. We investigate four factors: rotor length, leg length, leg width, and the presence of a paper clip.
+
+Through this experiment, we aim to answer three main research questions:
+
+1.  Which factors are most important for increasing helicopter flight time?
+2.  Does the effect of rotor length on flight time differ depending on leg width?
+3.  What combination of factor levels produces the longest flight time?
+
+We use a fractional factorial experimental design to investigate these questions while limiting the number of experimental trials. We will estimate the effects of the factors and construct 95% confidence intervals to evaluate the magnitude and uncertainty of these effects.
+
+# 2. Experimental Design
+
+## 2.1. Factors and Levels
+
+Our experiment consists of four factors, each with two possible levels. The response variable is flight time, measured in seconds from the moment the helicopter is released until it first touches the floor.
+
+| Factor | Variable     | Low Level (-) | High Level (+) |
+|--------|--------------|---------------|----------------|
+| A      | Rotor Length | 7.5 cm        | 8.5 cm         |
+| B      | Leg Length   | 7.5 cm        | 12.0 cm        |
+| C      | Leg Width    | 3.2 cm        | 5.0 cm         |
+| D      | Paper Clip   | No            | Yes            |
+
+## 2.2. Fractional Factorial Design
+
+We chose a half-fractional factorial design consisting of eight experimental conditions. A full factorial design with four factors at two levels would require 16 experimental conditions. By using a half-fractional factorial design, we reduced the number of conditions by 50%, making the experiment more efficient while retaining the ability to investigate our primary research questions under appropriate assumptions.
+
+We constructed eight paper helicopters, each representing a different combination of factor levels. Each helicopter was assigned four trials, resulting in a total of 32 flight observations.
+
+## 2.3. Experimental Conditions
+
+| Helicopter | Rotor Length (cm) | Leg Length (cm) | Leg Width (cm) | Paper Clip |
+|------------|------------------:|----------------:|---------------:|------------|
+| 1          |               7.5 |             7.5 |            3.2 | No         |
+| 2          |               7.5 |             7.5 |            5.0 | No         |
+| 3          |               7.5 |            12.0 |            3.2 | Yes        |
+| 4          |               7.5 |            12.0 |            5.0 | Yes        |
+| 5          |               8.5 |             7.5 |            3.2 | Yes        |
+| 6          |               8.5 |             7.5 |            5.0 | Yes        |
+| 7          |               8.5 |            12.0 |            3.2 | No         |
+| 8          |               8.5 |            12.0 |            5.0 | No         |
+
+## 2.4. Justification of Experimental Design 
+
+We selected a fractional factorial design to balance statistical accuracy with the time and resources required to conduct the experiment. Performing four trials per condition allows us to estimate flight-to-flight variability.
+
+One limitation of a fractional factorial design is aliasing. In our experiment, certain main effects are aliased with two-factor interactions, meaning that we cannot estimate these effects separately without additional assumptions. However, our design allows us to examine the interaction between rotor length and leg width under the assumption that the corresponding three-factor interaction is negligible.
+
+## 2.5. Controlled Variables
+
+To minimize variation caused by factors outside our experimental design, we aimed to keep the following conditions consistent throughout the experiment:
+
+- A dropping height of approximately 5 feet and 5 inches.
+
+- The same type of paper for all helicopters.
+
+- A body length of 2 cm for all helicopters.
+
+- An initial paper width of 5 cm for all helicopters.
+
+- Consistent paper clip size and placement.
+
+- The same indoor testing environment.
+
+- A consistent method of releasing the helicopters and measuring flight time.
+
+By controlling these variables, we aim to reduce unnecessary experimental variation and improve our ability to identify the effects of the four factors of interest.
+
+# 3. Data Collection
+
+We performed four consecutive drops of each helicopter, proceeding from Helicopter 1 through Helicopter 8. Flight times were measured in seconds using a stopwatch and recorded in a spreadsheet. The spreadsheet was then exported as a CSV file and imported into R for statistical analysis.
+
+```{r}
+helicopter <- read.csv("helicopter_data.csv")
+
+head(helicopter)
+str(helicopter)
+dim(helicopter)
+```
+
+# 4. Exploratory Data Analysis
+
+# 5. Main Effects
+
+# 6. Rotor Length and Leg Width Interaction
+
+# 7. Optimal Helicopter Configuration
+
+# 8. Limitations
+
+# 9. Conclusion
+
+# Appendix: R Code
