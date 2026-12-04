@@ -361,8 +361,22 @@ The predicted mean flight times range from 1.1963 to 1.9112 seconds across the 1
 
 While Helicopter 8 had the highest observed mean flight time of 1.815 seconds among the eight tested configurations, the regression model predicts that a configuration with a shorter leg length may produce a longer mean flight time.
 
-# 8. Limitations 
+# 8. Limitations
+
+One limitation of our experiment is the use of a fractional factorial design. Although this design reduced the number of experimental conditions from 16 to 8, certain main effects and interactions are aliased. Specifically, the main effect of paper clip presence is aliased with the interaction between rotor length and leg length. Similarly, the main effects of rotor length and leg length are aliased with two-factor interactions involving the paper clip. The interaction between rotor length and leg width is also aliased with the three-factor interaction between leg length, leg width, and paper clip presence. Therefore, our estimated effects cannot be interpreted independently without assuming that the corresponding aliased effects are negligible.
+
+Another limitation is the lack of randomization in the flight order. We performed four consecutive drops of each helicopter, beginning with Helicopter 1 and ending with Helicopter 8. Consequently, changes in release technique, human reaction time, or the condition of the helicopters throughout the experiment could have systematically affected our results. Additionally, because flight times were generally between one and two seconds, even small delays when starting or stopping the stopwatch could introduce meaningful measurement error.
+
+Our sample size and construction process also present limitations. Although we collected 32 flight observations, we constructed only one helicopter per experimental condition. The four repeated drops therefore capture flight-to-flight variability but do not account for construction variability between helicopters with identical dimensions. Small differences in cutting accuracy, folding angles, and paper clip placement could have influenced the observed flight times.
+
+Finally, the configuration with the highest predicted mean flight time of 1.9112 seconds was not among the eight configurations directly tested. Although the regression model predicts that shortening the leg length of Helicopter 8 from 12.0 cm to 7.5 cm would improve its performance, this prediction has not been experimentally validated. Future experiments could address these limitations by testing all 16 possible configurations, constructing multiple independent helicopters per configuration, randomizing the flight order, and using video recordings to measure flight times more precisely.
 
 # 9. Conclusion
 
-# Appendix: R Code
+The objective of this experiment was to identify the design characteristics that contribute to longer paper helicopter flight times. Based on our regression analysis, paper clip presence had the largest estimated main effect, with adding a paper clip associated with a decrease in mean flight time of 0.4144 seconds. The corresponding 95% confidence interval excluded zero, while the confidence intervals for rotor length, leg length, and leg width individually contained zero.
+
+We also found statistically significant evidence of an interaction between rotor length and leg width, with an estimated interaction effect of 0.2887 seconds and a 95% confidence interval of (0.0804, 0.4971). This suggests that increasing rotor length has a greater positive effect on flight time when the helicopter has a wider leg.
+
+Based on our findings, we recommend a helicopter with a rotor length of 8.5 cm, a leg length of 7.5 cm, a leg width of 5.0 cm, and no paper clip. This configuration has the highest predicted mean flight time of 1.9112 seconds, with a 95% confidence interval of (1.7837, 2.0388).
+
+Overall, our results suggest that removing the paper clip and considering rotor length and leg width jointly are important for maximizing helicopter flight time. However, given the limitations of our fractional factorial design, further experimentation would be beneficial to confirm our findings and validate the recommended configuration.
