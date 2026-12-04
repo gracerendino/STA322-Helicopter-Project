@@ -55,7 +55,7 @@ We constructed eight paper helicopters, each representing a different combinatio
 
 ## 2.4. Justification of Experimental Design
 
-We selected a fractional factorial design to balance statistical accuracy with the time and resources required to conduct the experiment. Performing four trials per condition allows us to estimate flight-to-flight variability.
+We selected a fractional factorial design to balance statistical accuracy with the time and resources required to conduct the experiment. Performing four trials per condition allows us to estimate flight-to-flight variability. Randomizing the flight order helps minimize potential confounding arising from changes in release technique, measurement conditions, and human reaction time throughout the experiment. A randomized schedule was generated in R, with each helicopter appearing exactly four times.
 
 One limitation of a fractional factorial design is aliasing. In our experiment, certain main effects are aliased with two-factor interactions, meaning that we cannot estimate these effects separately without additional assumptions. However, our design allows us to examine the interaction between rotor length and leg width under the assumption that the corresponding three-factor interaction is negligible.
 
@@ -80,11 +80,20 @@ To minimize variation caused by factors outside our experimental design, we aime
 By controlling these variables, we aim to reduce unnecessary experimental variation and improve our ability to identify the effects of the four factors of interest.
 
 # 3. Data Collection
-
-We performed four consecutive drops of each helicopter, proceeding from Helicopter 1 through Helicopter 8. Flight times were measured in seconds using a stopwatch and recorded in a spreadsheet. The spreadsheet was then exported as a CSV file and imported into R for statistical analysis.
+We wrote a function to generate a randomized drop order for the helicopter flight trials, which is below. 
 
 ```{r}
-helicopter <- read.csv("helicopter_data.csv")
+set.seed(123)
+
+flight_order <- sample(rep(1:8, each = 4))
+
+print(flight_order)
+```
+
+We generated a randomized drop schedule in R, with each helicopter appearing exactly four times. Flight times were measured using a stopwatch and recorded in a spreadsheet, which was subsequently exported as a CSV file and imported into R for statistical analysis.
+
+```{r}
+helicopter <- read.csv("Helicopter Drop Data Collection.csv")
 
 head(helicopter)
 str(helicopter)
@@ -353,7 +362,7 @@ While Helicopter 8 had the highest observed mean flight time of 1.815 seconds am
 
 One limitation of our experiment is the use of a fractional factorial design. Although this design reduced the number of experimental conditions from 16 to 8, certain main effects and interactions are aliased. Specifically, the main effect of paper clip presence is aliased with the interaction between rotor length and leg length. Similarly, the main effects of rotor length and leg length are aliased with two-factor interactions involving the paper clip. The interaction between rotor length and leg width is also aliased with the three-factor interaction between leg length, leg width, and paper clip presence. Therefore, our estimated effects cannot be interpreted independently without assuming that the corresponding aliased effects are negligible.
 
-Another limitation is the lack of randomization in the flight order. We performed four consecutive drops of each helicopter, beginning with Helicopter 1 and ending with Helicopter 8 insetad of doing randomization of throwing helicopter. We chose to conduct four consecutive drops of each helicopter to improve experimental efficiency, minimize unnecessary handling of the helicopters, and reduce potential errors during data collection. This procedure also allowed us to maintain relatively consistent testing conditions across repeated flights of the same helicopter. Although randomizing the flight order would have reduced potential confounding arising from changes in experimental conditions over time, conducting consecutive trials provided practical advantages in terms of convenience and measurement consistency. However, it will be b better that we do randomization flight next time to make it more accurate. Additionally, because flight times were generally between one and two seconds, even small delays when starting or stopping the stopwatch could introduce meaningful measurement error.
+ Additionally, because flight times were generally between one and two seconds, even small delays when starting or stopping the stopwatch could introduce meaningful measurement error.
 
 Our sample size and construction process also present limitations. Although we collected 32 flight observations, we constructed only one helicopter per experimental condition. The four repeated drops therefore capture flight-to-flight variability but do not account for construction variability between helicopters with identical dimensions. Small differences in cutting accuracy, folding angles, and paper clip placement could have influenced the observed flight times.
 
@@ -367,4 +376,4 @@ We also found statistically significant evidence of an interaction between rotor
 
 Based on our findings, we recommend a helicopter with a rotor length of 8.5 cm, a leg length of 7.5 cm, a leg width of 5.0 cm, and no paper clip. This configuration has the highest predicted mean flight time of 1.9112 seconds, with a 95% confidence interval of (1.7837, 2.0388).
 
-Overall, our results suggest that removing the paper clip and considering rotor length and leg width jointly are important for maximizing helicopter flight time. However, given the limitations of our fractional factorial design, further experimentation would be beneficial to confirm our findings and validate the recommended configuration.
+Overall, our results suggest that removing the paper clip and considering rotor length and leg width jointly are important for maximizing helicopter flight time. However, given the limitations of our fractional factorial design, construction variability, and potential order effects, further experimentation is needed to confirm our findings and validate the recommended configuration.
