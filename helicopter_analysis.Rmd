@@ -5,8 +5,13 @@ date: "2026-12-01"
 output: pdf_document
 ---
 
+
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE
+)
 ```
 
 # 1. Introduction
@@ -80,7 +85,8 @@ To minimize variation caused by factors outside our experimental design, we aime
 By controlling these variables, we aim to reduce unnecessary experimental variation and improve our ability to identify the effects of the four factors of interest.
 
 # 3. Data Collection
-We wrote a function to generate a randomized drop order for the helicopter flight trials, which is below. 
+
+We used R to generate a randomized drop order for the helicopter flight trials, which is below.
 
 ```{r}
 set.seed(123)
@@ -90,7 +96,7 @@ flight_order <- sample(rep(1:8, each = 4))
 print(flight_order)
 ```
 
-We generated a randomized drop schedule in R, with each helicopter appearing exactly four times. Flight times were measured using a stopwatch and recorded in a spreadsheet, which was subsequently exported as a CSV file and imported into R for statistical analysis.
+We generated a randomized drop schedule in R, with each helicopter appearing exactly four tivmes. Flight times were measured using a stopwatch and recorded in a spreadsheet, which was subsequently exported as a CSV file and imported into R for statistical analysis.
 
 ```{r}
 helicopter <- read.csv("Helicopter Drop Data Collection.csv")
@@ -190,7 +196,9 @@ Based on the exploratory data analysis, Helicopter 8 appears to be the most effe
 
 # 5. Main Effects
 
-To determine which factors have the greatest influence on helicopter flight time, we fit a linear regression model that includes all four main effects. We attached below Since each factor has two possible levels, we represent each factor using a binary indicator variable, with 0 representing the low level and 1 representing the high level.The model is below where $Y_i$ represents the flight time of observation $i$, $A_i$ represents rotor length, $B_i$ represents leg length, $C_i$ represents leg width, $D_i$ represents paper clip presence, and $\epsilon_i$ represents random error. Each explanatory variable takes a value of either 0 or 1. Below is how we assign 0 and 1 specifically which we introduced earlier
+To determine which factors have the greatest influence on helicopter flight time, we fit a linear regression model that includes all four main effects. Since each factor has two possible levels, we represent each factor using a binary indicator variable, with 0 representing the low level and 1 representing the high level. The model is below where $Y_i$ represents the flight time of observation $i$, $A_i$ represents rotor length, $B_i$ represents leg length, $C_i$ represents leg width, $D_i$ represents paper clip presence, and $\epsilon_i$ represents random error. Each explanatory variable takes a value of either 0 or 1. Below is how we assign 0 and 1 specifically which we introduced earlier
+
+$$Y_i = \beta_0 + \beta_A A_i + \beta_B B_i + \beta_C C_i + \beta_D D_i + \epsilon_i$$
 
 ```{r}
 factor_levels <- data.frame(
@@ -203,10 +211,6 @@ factor_levels <- data.frame(
 )
 
 knitr::kable(factor_levels)
-```
-
-```{r}
-print("Yᵢ = β₀ + βₐAᵢ + βᵦBᵢ + β꜀Cᵢ + βᴅDᵢ + εᵢ")
 ```
 
 ```{r}
@@ -274,17 +278,15 @@ ggplot(main_results,
   theme_minimal()
 ```
 
-Therefore, according to the graph and our confidence interval anlaysis, this indicates that paper clip presence is the most influential factor affecting helicopter flight time, with an estimated effect of −0.4144 seconds and a 95% confidence interval of (−0.5313, −0.2975). Since the confidence interval excludes zero and the p-value is less than 0.0001, assuming that the aliased interaction between rotor length and leg length is negligible, there is strong statistical evidence that adding a paper clip decreases mean flight time..Rotor length and leg width have positive estimated effects of 0.0981 and 0.0919 seconds, respectively, suggesting that longer rotors and wider legs may improve helicopter flight performance. In contrast, increasing leg length decreases the estimated flight time by 0.0581 seconds. However, the 95% confidence intervals for these three factors all contain zero, indicating that none of these effects is statistically significant at the 5% significance level.
+Therefore, according to the graph and our confidence interval analysis, this indicates that paper clip presence is the most influential factor affecting helicopter flight time, with an estimated effect of -0.4144 seconds and a 95% confidence interval of (-0.5313, -0.2975). Since the confidence interval excludes zero and the p-value is less than 0.0001, assuming that the aliased interaction between rotor length and leg length is negligible, there is strong statistical evidence that adding a paper clip decreases mean flight time. Rotor length and leg width have positive estimated effects of 0.0981 and 0.0919 seconds, respectively, suggesting that longer rotors and wider legs may improve helicopter flight performance. In contrast, increasing leg length decreases the estimated flight time by 0.0581 seconds. However, the 95% confidence intervals for these three factors all contain zero, indicating that none of these effects is statistically significant at the 5% significance level.
 
 # 6. Rotor Length and Leg Width Interaction
 
-To investigate whether the effect of rotor length on flight time differs depending on leg width, we extend the main effects model by including an interaction term between rotor length and leg width where where $A_iC_i$ represents the interaction between rotor length and leg width. Since both variables are coded as 0 and 1, the interaction term equals 1 only when both rotor length and leg width are at their high levels, and 0 otherwise.
+To investigate whether the effect of rotor length on flight time differs depending on leg width, we extend the main effects model by including an interaction term between rotor length and leg width where $A_iC_i$ represents the interaction between rotor length and leg width. Since both variables are coded as 0 and 1, the interaction term equals 1 only when both rotor length and leg width are at their high levels, and 0 otherwise.
 
-```{R}
-print("Y_i = β_0 + β_A A_i + β_B B_i + β_C C_i + β_D D_i + β_AC A_i C_i + ε_i")
-```
+$$Y_i = \beta_0 + \beta_A A_i + \beta_B B_i + \beta_C C_i + \beta_D D_i + \beta_{AC} A_i C_i + \epsilon_i$$
 
-```{R}
+```{r}
 model_interaction <- lm(
   Time..sec. ~ A + B + C + D + A:C,
   data = helicopter
@@ -293,7 +295,7 @@ model_interaction <- lm(
 summary(model_interaction)
 ```
 
-Then, We calculate the point estimate and 95% confidence interval for the interaction coefficient to determine whether the effect of rotor length differs across the two levels of leg width.
+We then calculate the point estimate and 95% confidence interval for the interaction coefficient to determine whether the effect of rotor length differs across the two levels of leg width.
 
 ```{r}
 interaction_effect <- coef(model_interaction)["A:C"]
@@ -315,7 +317,6 @@ knitr::kable(interaction_results,
 ```
 
 According to the result, the estimated interaction effect between rotor length and leg width is 0.2887 seconds, with a standard error of 0.1014 and a 95% confidence interval of (0.0804, 0.4971). This positive interaction indicates that the effect of increasing rotor length from 7.5 cm to 8.5 cm is 0.2887 seconds greater when leg width is 5.0 cm rather than 3.2 cm. Since the confidence interval excludes zero and the p-value of 0.0085 is below the significance level of 0.05, we reject the null hypothesis and conclude that there is statistically significant evidence that the effect of rotor length differs by leg width. These findings suggest that rotor length and leg width should be considered jointly when designing a helicopter to maximize flight time. However, this interpretation relies on the assumption that the corresponding aliased interactions are negligible and that the regression error assumptions are satisfied.
-
 
 # 7. Optimal Helicopter Configuration
 
@@ -362,11 +363,11 @@ While Helicopter 8 had the highest observed mean flight time of 1.815 seconds am
 
 One limitation of our experiment is the use of a fractional factorial design. Although this design reduced the number of experimental conditions from 16 to 8, certain main effects and interactions are aliased. Specifically, the main effect of paper clip presence is aliased with the interaction between rotor length and leg length. Similarly, the main effects of rotor length and leg length are aliased with two-factor interactions involving the paper clip. The interaction between rotor length and leg width is also aliased with the three-factor interaction between leg length, leg width, and paper clip presence. Therefore, our estimated effects cannot be interpreted independently without assuming that the corresponding aliased effects are negligible.
 
- Additionally, because flight times were generally between one and two seconds, even small delays when starting or stopping the stopwatch could introduce meaningful measurement error.
+Additionally, because flight times were generally between one and two seconds, even small delays when starting or stopping the stopwatch could introduce meaningful measurement error.
 
 Our sample size and construction process also present limitations. Although we collected 32 flight observations, we constructed only one helicopter per experimental condition. The four repeated drops therefore capture flight-to-flight variability but do not account for construction variability between helicopters with identical dimensions. Small differences in cutting accuracy, folding angles, and paper clip placement could have influenced the observed flight times.
 
-Finally, the configuration with the highest predicted mean flight time of 1.9112 seconds was not among the eight configurations directly tested. Although the regression model predicts that shortening the leg length of Helicopter 8 from 12.0 cm to 7.5 cm would improve its performance, this prediction has not been experimentally validated. Future experiments could address these limitations by testing all 16 possible configurations, constructing multiple independent helicopters per configuration, randomizing the flight order, and using video recordings to measure flight times more precisely.
+Finally, the configuration with the highest predicted mean flight time of 1.9112 seconds was not among the eight configurations directly tested. Although the regression model predicts that shortening the leg length of Helicopter 8 from 12.0 cm to 7.5 cm would improve its performance, this prediction has not been experimentally validated. Future experiments could address these limitations by testing all 16 possible configurations, constructing multiple independent helicopters per configuration, increasing the number of trials, and using video recordings to measure flight times more precisely.
 
 # 9. Conclusion
 
@@ -376,4 +377,20 @@ We also found statistically significant evidence of an interaction between rotor
 
 Based on our findings, we recommend a helicopter with a rotor length of 8.5 cm, a leg length of 7.5 cm, a leg width of 5.0 cm, and no paper clip. This configuration has the highest predicted mean flight time of 1.9112 seconds, with a 95% confidence interval of (1.7837, 2.0388).
 
-Overall, our results suggest that removing the paper clip and considering rotor length and leg width jointly are important for maximizing helicopter flight time. However, given the limitations of our fractional factorial design, construction variability, and potential order effects, further experimentation is needed to confirm our findings and validate the recommended configuration.
+Overall, our results suggest that removing the paper clip and considering rotor length and leg width jointly are promising strategies for maximizing helicopter flight time. However, given the aliasing in our fractional factorial design, potential measurement error, construction variability, and the fact that the predicted optimal configuration was not directly tested, further experimentation is needed to confirm our findings and validate the recommended configuration.
+
+\newpage
+
+# Appendix: R Code
+
+The following R code was used to generate the statistical analyses, tables, figures, confidence intervals, and predictions presented in the report
+
+```{r appendix, echo=FALSE, results='asis'}
+labels <- setdiff(knitr::all_labels(), c("setup", "appendix"))
+
+for (label in labels) {
+  cat("\n```r\n")
+  cat(knitr::knit_code$get(label), sep = "\n")
+  cat("\n```\n\n")
+}
+```
